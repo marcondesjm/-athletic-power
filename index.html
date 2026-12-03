@@ -280,6 +280,29 @@
   .faq .a{padding:0 4px 20px;color:var(--muted);max-width:40rem}
   .faq .a a{color:var(--red);font-weight:600}
 
+  /* ---------- privacidade / LGPD ---------- */
+  .privacy{background:var(--black-deep);border-top:1px solid var(--line)}
+  .privacy .sec-head{margin-bottom:28px}
+  .privacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:820px){ .privacy-grid{grid-template-columns:1fr} }
+  .privacy-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:24px 22px;transition:transform .35s cubic-bezier(.22,.8,.24,1),border-color .35s ease,box-shadow .35s ease}
+  .privacy-card:hover{transform:translateY(-5px);border-color:rgba(227,6,19,.55);box-shadow:0 20px 38px rgba(0,0,0,.4)}
+  .privacy-card h3{font-family:var(--font-cond);font-weight:700;text-transform:uppercase;font-size:1.35rem;line-height:1.05;margin-bottom:10px}
+  .privacy-card p{color:var(--muted);font-size:.97rem;line-height:1.6}
+  .privacy-card p + p{margin-top:10px}
+  .privacy-card a{color:var(--white);font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+  .privacy-card a:hover{color:var(--red)}
+  .privacy-card ul{display:grid;gap:8px;margin-top:6px}
+  .privacy-card li{color:var(--muted);font-size:.97rem;line-height:1.55;padding-left:18px;position:relative}
+  .privacy-card li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+  .privacy-card li strong{color:var(--white)}
+  .privacy-contact{margin-top:16px;background:var(--red);color:#fff;border-radius:12px;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .privacy-contact h3{font-family:var(--font-cond);font-weight:700;text-transform:uppercase;font-size:1.4rem;line-height:1}
+  .privacy-contact p{color:rgba(255,255,255,.88);font-size:.96rem;margin-top:6px;max-width:36rem}
+  .privacy-contact .btn{background:var(--black);color:#fff;white-space:nowrap}
+  .privacy-contact .btn:hover{background:#fff;color:var(--black)}
+  .privacy-updated{margin-top:16px;color:rgba(255,255,255,.5);font-size:.84rem}
+
   /* ---------- cta final ---------- */
   .cta-band{background:var(--red)}
   .cta-band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;padding-top:44px;padding-bottom:44px}
@@ -451,6 +474,9 @@
     .hero .wrap{padding-top:34px;padding-bottom:44px}
     .panel{padding:22px 18px}
     .tool-card{padding:22px 18px}
+    .privacy-card{padding:22px 18px}
+    .privacy-contact{padding:20px 18px}
+    .privacy-contact .btn{width:100%;text-align:center;white-space:normal}
     .svc-card{padding:22px 18px}
     .id-power{padding:22px 18px}
     .id-swatches{flex-direction:column}
@@ -960,7 +986,7 @@
             <span class="n" id="imcNum">26,1</span>
             <p><b id="imcLabel">Sobrepeso</b><span id="imcHint">Treino de força + constância mudam esse número com o tempo.</span></p>
           </div>
-          <p class="fineprint">O IMC é uma referência geral e não substitui a avaliação da equipe da academia nem orientação médica.</p>
+          <p class="fineprint">O IMC é uma referência geral e não substitui a avaliação da equipe da academia nem orientação médica. O cálculo é feito só no seu navegador — peso e altura não são enviados nem guardados. Veja a <a href="#privacidade" style="color:var(--red);font-weight:700">Política de Privacidade</a>.</p>
         </div>
       </div>
     </div>
@@ -1114,6 +1140,61 @@
     </div>
   </section>
 
+  <!-- PRIVACIDADE / LGPD -->
+  <section class="block privacy" id="privacidade">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="k">Privacidade · LGPD</p>
+        <h2>Política de Privacidade</h2>
+        <p>Este site é uma vitrine da Academia Athletic Power. Ele foi feito para apresentar serviços, horários e formas de contato — sem coletar dados de quem visita. Abaixo, de forma simples e direta, como tratamos a sua privacidade, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+      </div>
+
+      <div class="privacy-grid">
+        <article class="privacy-card">
+          <h3>Quem é o responsável</h3>
+          <p><strong style="color:var(--white)">Academia Athletic Power</strong><br/>R. Léo Augusto Petry, 63 — Praia Comprida, São José/SC · CEP 88103-610<br/>Telefone: (48) 3278-1909</p>
+          <p>É a academia quem responde por este site e pelo atendimento feito pelos canais de contato divulgados aqui.</p>
+        </article>
+
+        <article class="privacy-card">
+          <h3>O que este site NÃO coleta</h3>
+          <ul>
+            <li><strong>Sem cookies de rastreamento:</strong> este site não usa cookies para publicidade, perfil de comportamento ou rastreamento.</li>
+            <li><strong>Sem formulário nem cadastro:</strong> não há formulário, login ou área de aluno neste site.</li>
+            <li><strong>Sem analytics:</strong> não usamos Google Analytics, pixel de redes sociais ou ferramentas de monitoramento de visitas.</li>
+          </ul>
+        </article>
+
+        <article class="privacy-card">
+          <h3>Calculadora de IMC</h3>
+          <p>A calculadora de IMC desta página funciona <strong style="color:var(--white)">só no seu navegador</strong>, no seu celular ou computador.</p>
+          <p>O peso e a altura que você ajusta nos controles <strong style="color:var(--white)">não são enviados, não são guardados e não são compartilhados</strong> — ao fechar ou recarregar a página, nada fica salvo.</p>
+        </article>
+
+        <article class="privacy-card">
+          <h3>Links para outros serviços</h3>
+          <p>Ao clicar em botões e links deste site, você sai desta página e passa a seguir as regras da plataforma de destino:</p>
+          <ul>
+            <li><strong>WhatsApp</strong> — conversa e número seguem a política do WhatsApp/Meta.</li>
+            <li><strong>Instagram e Linktree</strong> — perfil, direct e interações seguem as políticas dessas plataformas.</li>
+            <li><strong>Google Maps</strong> — rotas e localização seguem a política do Google.</li>
+          </ul>
+          <p>Se você falar com a academia por WhatsApp, telefone, e-mail ou Instagram, os dados que você enviar (como nome, telefone e mensagem) serão usados apenas para responder e atender ao seu pedido.</p>
+        </article>
+      </div>
+
+      <div class="privacy-contact">
+        <div>
+          <h3>Seus direitos sobre seus dados</h3>
+          <p>Pela LGPD, você pode pedir acesso, correção ou exclusão dos dados que tiver compartilhado com a academia pelos canais de contato, além de tirar dúvidas sobre esta política.</p>
+        </div>
+        <a class="btn" href="mailto:athletic.power@hotmail.com?subject=Privacidade%20e%20dados%20pessoais%20%E2%80%94%20Athletic%20Power">athletic.power@hotmail.com</a>
+      </div>
+
+      <p class="privacy-updated">Última atualização: dezembro de 2026. Se este site passar a usar novos recursos que coletem dados, esta política será atualizada nesta mesma página.</p>
+    </div>
+  </section>
+
   <!-- CTA FINAL -->
   <section class="cta-band">
     <div class="wrap">
@@ -1164,7 +1245,7 @@
 
     <div class="legal">
       <span>© <span id="ano">2026</span> Academia Athletic Power — Praia Comprida, São José/SC</span>
-      <span>Musculação · Treino de força</span>
+      <span><a href="#privacidade" style="font-weight:700">Privacidade</a> &nbsp;·&nbsp; Musculação · Treino de força</span>
     </div>
   </div>
 </footer>
@@ -1293,7 +1374,7 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- reveals ao rolar ---------- */
-  var rvTargets = document.querySelectorAll('.sec-head, .tool-card, .panel, .gallery figure, .faq details, .cta-band h2, .cta-band p, .cta-band .btn, .foot-grid > div, .signature, .ig-head, .ig-card, .nutri, .ig-actions, .svc-card, .id-card, .svc-note');
+  var rvTargets = document.querySelectorAll('.sec-head, .tool-card, .panel, .gallery figure, .faq details, .cta-band h2, .cta-band p, .cta-band .btn, .foot-grid > div, .signature, .ig-head, .ig-card, .nutri, .ig-actions, .svc-card, .id-card, .svc-note, .privacy-card, .privacy-contact');
   if(!reduced && 'IntersectionObserver' in window){
     var rvObs = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('inview'); rvObs.unobserve(e.target); } });
