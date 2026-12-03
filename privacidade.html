@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Política de Privacidade da Academia Athletic Power — Praia Comprida, São José/SC. Este site não usa cookies de rastreamento, não tem formulário nem analytics, e a calculadora de IMC funciona só no seu navegador." />
+<link rel="icon" href="data:," />
+<title>Política de Privacidade — Academia Athletic Power | Praia Comprida, São José/SC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --black:#0B0B0D;
+    --red:#E30613;
+    --white:#FFFFFF;
+    --black-deep:#050506;
+    --card:#17171A;
+    --line:rgba(255,255,255,.14);
+    --muted:rgba(255,255,255,.72);
+    --font-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-cond:"Barlow Condensed","Barlow",system-ui,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  html,body{overflow-x:clip;max-width:100%}
+
+  /* ---------- top utility bar ---------- */
+  .topbar{background:var(--red);color:var(--white);font-size:.86rem;font-weight:600}
+  .topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding-top:7px;padding-bottom:7px}
+  .topbar a{text-decoration:none;border-bottom:1px solid transparent}
+  .topbar a:hover{border-bottom-color:var(--white)}
+  .topbar .tb-item{display:inline-flex;align-items:center;gap:7px;min-height:2rem}
+  .topbar svg{flex:none}
+  @media (max-width:640px){ .topbar{font-size:.8rem} .topbar .tb-addr{display:none} .topbar .wrap{justify-content:flex-start;gap:4px 14px} }
+
+  /* ---------- header ---------- */
+  header.site{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.96);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+  .brand{text-decoration:none;line-height:1;display:flex;align-items:center;gap:12px}
+  .brand .b-logo{width:56px;height:auto;flex:none;border-radius:10px;object-fit:contain;display:block}
+  .brand .b-name{font-family:var(--font-cond);font-weight:700;font-size:1.72rem;letter-spacing:.02em;text-transform:uppercase;color:var(--white)}
+  .brand .b-name em{font-style:normal;color:var(--red)}
+  .brand .b-sub{display:block;margin-top:3px;font-size:.68rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+  .back-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:8px;background:var(--red);color:#fff;min-height:2.75rem;white-space:nowrap}
+  .back-link:hover{background:#fff;color:var(--black)}
+  .back-link .arr{display:inline-block;transition:transform .25s ease}
+  .back-link:hover .arr{transform:translateX(-4px)}
+  @media (max-width:760px){ .brand .b-name{font-size:1.45rem} .brand .b-logo{width:48px} .back-link{padding:10px 14px;font-size:.9rem} }
+  @media (max-width:480px){ .brand .b-logo{width:44px} .brand .b-name{font-size:1.3rem} .brand .b-sub{letter-spacing:.22em} }
+  @media (max-width:400px){ .brand .b-sub{display:none} .brand .b-name{font-size:1.22rem} }
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;font-size:1rem;padding:14px 24px;border-radius:8px;border:2px solid transparent;min-height:3rem}
+
+  /* ---------- page head ---------- */
+  section.block{padding:72px 0}
+  @media (max-width:760px){ section.block{padding:52px 0} .wrap{padding:0 16px} }
+  .sec-head{max-width:44rem;margin-bottom:28px}
+  .sec-head .k{font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.76rem;color:var(--red);display:flex;align-items:center;gap:10px}
+  .sec-head .k::before{content:"";width:30px;height:2px;background:var(--red)}
+  .sec-head h1{font-family:var(--font-cond);font-weight:700;text-transform:uppercase;font-size:clamp(2.1rem,4.6vw,3.1rem);line-height:1.02;margin-top:12px}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+
+  /* ---------- privacidade / LGPD ---------- */
+  .privacy{background:var(--black-deep);min-height:60vh}
+  .privacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:820px){ .privacy-grid{grid-template-columns:1fr} }
+  .privacy-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:24px 22px;transition:transform .35s cubic-bezier(.22,.8,.24,1),border-color .35s ease,box-shadow .35s ease}
+  .privacy-card:hover{transform:translateY(-5px);border-color:rgba(227,6,19,.55);box-shadow:0 20px 38px rgba(0,0,0,.4)}
+  .privacy-card h2{font-family:var(--font-cond);font-weight:700;text-transform:uppercase;font-size:1.35rem;line-height:1.05;margin:0 0 10px}
+  .privacy-card p{color:var(--muted);font-size:.97rem;line-height:1.6}
+  .privacy-card p + p{margin-top:10px}
+  .privacy-card a{color:var(--white);font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+  .privacy-card a:hover{color:var(--red)}
+  .privacy-card ul{display:grid;gap:8px;margin-top:6px}
+  .privacy-card li{color:var(--muted);font-size:.97rem;line-height:1.55;padding-left:18px;position:relative}
+  .privacy-card li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+  .privacy-card li strong{color:var(--white)}
+  .privacy-contact{margin-top:16px;background:var(--red);color:#fff;border-radius:12px;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .privacy-contact h2{font-family:var(--font-cond);font-weight:700;text-transform:uppercase;font-size:1.4rem;line-height:1;margin:0}
+  .privacy-contact p{color:rgba(255,255,255,.88);font-size:.96rem;margin-top:6px;max-width:36rem}
+  .privacy-contact .btn{background:var(--black);color:#fff;white-space:nowrap}
+  .privacy-contact .btn:hover{background:#fff;color:var(--black)}
+  .privacy-updated{margin-top:16px;color:rgba(255,255,255,.5);font-size:.84rem}
+  @media (max-width:760px){
+    .privacy-card{padding:22px 18px}
+    .privacy-contact{padding:20px 18px}
+    .privacy-contact .btn{width:100%;text-align:center;white-space:normal}
+  }
+
+  /* ---------- footer ---------- */
+  footer{background:var(--black-deep);border-top:1px solid var(--line)}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px;padding:52px 0 38px}
+  @media (max-width:860px){ .foot-grid{grid-template-columns:1fr} }
+  @media (max-width:760px){ .foot-grid{padding:40px 0 30px;gap:28px} }
+  footer .f-brand{font-family:var(--font-cond);font-weight:700;font-size:1.6rem;text-transform:uppercase;line-height:1}
+  footer .f-brand em{font-style:normal;color:var(--red)}
+  footer p, footer li{color:var(--muted);font-size:.96rem}
+  footer .f-brand + p{margin-top:12px;max-width:22rem}
+  footer h4{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.1em;font-size:1.05rem;margin:0 0 14px;color:var(--white)}
+  footer li{padding:4px 0}
+  footer a{text-decoration:none;transition:color .25s ease,transform .25s ease;display:inline-block}
+  footer a:hover{color:var(--red)}
+  footer li a:hover{transform:translateX(4px)}
+  .signature{border-top:1px solid var(--line);padding:22px 0 26px}
+  .demo-note{color:rgba(255,255,255,.52);font-size:.82rem;margin-top:6px}
+  .legal{border-top:1px solid var(--line);padding:16px 0 22px;font-size:.84rem;color:rgba(255,255,255,.45);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+
+  /* ---------- entrada suave ---------- */
+  .privacy-card,.privacy-contact,.sec-head{animation:fadeUp .8s cubic-bezier(.22,.8,.24,1) both}
+  .privacy-card:nth-child(2){animation-delay:.08s}
+  .privacy-card:nth-child(3){animation-delay:.16s}
+  .privacy-card:nth-child(4){animation-delay:.24s}
+  .privacy-contact{animation-delay:.32s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .privacy-card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-item tb-addr">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>
+      R. Léo Augusto Petry, 63 — Praia Comprida, São José/SC
+    </span>
+    <span class="tb-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Seg a sex 6h–22h · Sáb 8h30–12h
+    </span>
+    <a class="tb-item" href="tel:+554832781909">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      (48) 3278-1909
+    </a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="Academia Athletic Power — voltar ao site">
+      <img class="b-logo" src="assets/athletic-logo.png" alt="" width="142" height="152" />
+      <span><span class="b-name">Athletic <em>Power</em></span>
+      <span class="b-sub">Academia · Praia Comprida</span></span>
+    </a>
+    <a class="back-link" href="index.html"><span class="arr" aria-hidden="true">←</span> Voltar ao site</a>
+  </div>
+</header>
+
+<main>
+  <section class="block privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="k">Privacidade · LGPD</p>
+        <h1>Política de Privacidade</h1>
+        <p>Este site é uma vitrine da Academia Athletic Power. Ele foi feito para apresentar serviços, horários e formas de contato — sem coletar dados de quem visita. Abaixo, de forma simples e direta, como tratamos a sua privacidade, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+      </div>
+
+      <div class="privacy-grid">
+        <article class="privacy-card">
+          <h2>Quem é o responsável</h2>
+          <p><strong style="color:var(--white)">Academia Athletic Power</strong><br/>R. Léo Augusto Petry, 63 — Praia Comprida, São José/SC · CEP 88103-610<br/>Telefone: (48) 3278-1909</p>
+          <p>É a academia quem responde por este site e pelo atendimento feito pelos canais de contato divulgados aqui.</p>
+        </article>
+
+        <article class="privacy-card">
+          <h2>O que este site NÃO coleta</h2>
+          <ul>
+            <li><strong>Sem cookies de rastreamento:</strong> este site não usa cookies para publicidade, perfil de comportamento ou rastreamento.</li>
+            <li><strong>Sem formulário nem cadastro:</strong> não há formulário, login ou área de aluno neste site.</li>
+            <li><strong>Sem analytics:</strong> não usamos Google Analytics, pixel de redes sociais ou ferramentas de monitoramento de visitas.</li>
+          </ul>
+        </article>
+
+        <article class="privacy-card">
+          <h2>Calculadora de IMC</h2>
+          <p>A calculadora de IMC do site funciona <strong style="color:var(--white)">só no seu navegador</strong>, no seu celular ou computador.</p>
+          <p>O peso e a altura que você ajusta nos controles <strong style="color:var(--white)">não são enviados, não são guardados e não são compartilhados</strong> — ao fechar ou recarregar a página, nada fica salvo.</p>
+        </article>
+
+        <article class="privacy-card">
+          <h2>Links para outros serviços</h2>
+          <p>Ao clicar em botões e links do site, você sai desta página e passa a seguir as regras da plataforma de destino:</p>
+          <ul>
+            <li><strong>WhatsApp</strong> — conversa e número seguem a política do WhatsApp/Meta.</li>
+            <li><strong>Instagram e Linktree</strong> — perfil, direct e interações seguem as políticas dessas plataformas.</li>
+            <li><strong>Google Maps</strong> — rotas e localização seguem a política do Google.</li>
+          </ul>
+          <p>Se você falar com a academia por WhatsApp, telefone, e-mail ou Instagram, os dados que você enviar (como nome, telefone e mensagem) serão usados apenas para responder e atender ao seu pedido.</p>
+        </article>
+      </div>
+
+      <div class="privacy-contact">
+        <div>
+          <h2>Seus direitos sobre seus dados</h2>
+          <p>Pela LGPD, você pode pedir acesso, correção ou exclusão dos dados que tiver compartilhado com a academia pelos canais de contato, além de tirar dúvidas sobre esta política.</p>
+        </div>
+        <a class="btn" href="mailto:athletic.power@hotmail.com?subject=Privacidade%20e%20dados%20pessoais%20%E2%80%94%20Athletic%20Power">athletic.power@hotmail.com</a>
+      </div>
+
+      <p class="privacy-updated">Última atualização: dezembro de 2026. Se este site passar a usar novos recursos que coletem dados, esta política será atualizada nesta mesma página.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="f-brand"><img src="assets/athletic-logo.png" alt="Logo oficial da Academia Athletic Power" width="142" height="152" loading="lazy" style="width:56px;height:auto;object-fit:contain;border-radius:8px;vertical-align:middle;margin-right:10px" />Athletic <em>Power</em></p>
+        <p>Academia de musculação e treino de força na Praia Comprida, em São José/SC. Vem ser Power! Treino sério, ambiente de bairro e acompanhamento de verdade.</p>
+      </div>
+      <div>
+        <h4>Funcionamento</h4>
+        <ul>
+          <li>Segunda a sexta · 6h às 22h</li>
+          <li>Sábado · 8h30 às 12h</li>
+          <li>Domingo · fechado</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li>R. Léo Augusto Petry, 63</li>
+          <li>Praia Comprida · São José/SC</li>
+          <li>CEP 88103-610</li>
+          <li><a href="tel:+554832781909">(48) 3278-1909</a></li>
+          <li><a href="https://wa.me/5548992098460" target="_blank" rel="noopener">WhatsApp (48) 99209-8460</a></li>
+          <li><a href="mailto:athletic.power@hotmail.com">athletic.power@hotmail.com</a></li>
+          <li><a href="https://www.instagram.com/academiaatlpower" target="_blank" rel="noopener">@academiaatlpower</a></li>
+          <li><a href="https://linktr.ee/athleticpower" target="_blank" rel="noopener">linktr.ee/athleticpower</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="signature">
+      <p style="color:var(--muted);font-size:.88rem">Site criado por <b style="color:var(--white)">MJM Digital Creative</b> — Sua empresa no digital.</p>
+      <p class="demo-note">Site demonstração — criado para apresentação a futuro cliente.</p>
+    </div>
+
+    <div class="legal">
+      <span>© <span id="ano">2026</span> Academia Athletic Power — Praia Comprida, São José/SC</span>
+      <span><a href="index.html" style="font-weight:700">Voltar ao site</a> &nbsp;·&nbsp; Musculação · Treino de força</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
