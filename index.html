@@ -693,6 +693,25 @@
     .hours li:hover,.contact-lines a:hover,.faq summary:hover{transform:none}
   }
 
+
+  /* ---------- vídeo do treino controlado pelo scroll ---------- */
+  .scroll-video{position:relative;height:300vh;background:#0B0B0D}
+  .scroll-video-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .scroll-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+  .scroll-video-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:10px;padding:32px clamp(20px,6vw,72px) 44px;background:linear-gradient(180deg,rgba(11,11,13,.15) 0%,rgba(11,11,13,0) 35%,rgba(11,11,13,.55) 70%,rgba(11,11,13,.88) 100%);color:#fff;pointer-events:none}
+  .scroll-video-overlay h2{font-size:clamp(2rem,6vw,3.6rem);line-height:1.02;margin:0}
+  .scroll-video-overlay p{margin:0;font-size:1.05rem;opacity:.92}
+  .scroll-video-hint{font-weight:700;letter-spacing:.04em}
+  .scroll-video-progress{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.22)}
+  .scroll-video-progress span{display:block;height:100%;background:#E30613;transform:scaleX(0);transform-origin:left}
+  .scroll-video-play{pointer-events:auto;margin-top:6px;border:0;border-radius:999px;padding:12px 22px;background:#E30613;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){
+    .scroll-video{height:auto}
+    .scroll-video-sticky{position:relative;height:auto}
+    .scroll-video video{position:relative;height:56.25vw;max-height:70vh}
+    .scroll-video-hint{display:none}
+  }
+
 </style>
 </head>
 <body>
@@ -785,6 +804,22 @@
       <span>Vem ser Power <i>•</i> Musculação <i>•</i> Treino de força <i>•</i> Avaliação física <i>•</i> Treino experimental <i>•</i> Nutrição <i>•</i> Praia Comprida <i>•</i> Seg a sex 6h–22h <i>•</i></span>
     </div>
   </div>
+
+
+  <!-- VÍDEO DO TREINO (SCROLL) -->
+  <section class="scroll-video" id="videoScroll" aria-label="Vídeo do treino controlado pelo scroll">
+    <div class="scroll-video-sticky">
+      <video id="scrollVideo" src="video-30s-16x9.mp4" preload="metadata" muted playsinline disablepictureinpicture aria-label="Vídeo de 30 segundos: levantamento terra, agachamento e supino"></video>
+      <div class="scroll-video-overlay">
+        <p class="k">O treino em 30 segundos</p>
+        <h2 id="scrollVideoTitle">Levantamento terra</h2>
+        <p id="scrollVideoCaption">Força de verdade, com técnica</p>
+        <p class="scroll-video-hint">Role para ver o treino ↓</p>
+        <button class="scroll-video-play" id="scrollVideoPlay" type="button" hidden>Assistir</button>
+      </div>
+      <div class="scroll-video-progress" aria-hidden="true"><span id="scrollVideoBar"></span></div>
+    </div>
+  </section>
 
   <!-- TREINOS -->
   <section class="block" id="treinos" style="padding-bottom:0">
@@ -1436,6 +1471,74 @@
 (function(){
   "use strict";
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- vídeo do treino controlado pelo scroll ---------- */
+  var scrollSection = document.getElementById('videoScroll');
+  var scrollVideo = document.getElementById('scrollVideo');
+  var scrollTitle = document.getElementById('scrollVideoTitle');
+  var scrollCaption = document.getElementById('scrollVideoCaption');
+  var scrollBar = document.getElementById('scrollVideoBar');
+  var scrollPlayBtn = document.getElementById('scrollVideoPlay');
+  if(scrollSection && scrollVideo){
+    var chapters = [
+      {title:'Levantamento terra', caption:'Força de verdade, com técnica'},
+      {title:'Agachamento', caption:'Base forte, movimento completo'},
+      {title:'Supino', caption:'Empurrar com controle'}
+    ];
+    var targetProgress = 0, smoothProgress = 0, videoReady = false, rafRunning = false;
+    function setChapter(p){
+      var idx = p < 0.33 ? 0 : (p < 0.66 ? 1 : 2);
+      if(scrollTitle && scrollTitle.textContent !== chapters[idx].title) scrollTitle.textContent = chapters[idx].title;
+      if(scrollCaption && scrollCaption.textContent !== chapters[idx].caption) scrollCaption.textContent = chapters[idx].caption;
+    }
+    function applyProgress(){
+      if(videoReady && isFinite(scrollVideo.duration) && scrollVideo.duration > 0){
+        scrollVideo.currentTime = smoothProgress * scrollVideo.duration;
+      }
+      if(scrollBar) scrollBar.style.transform = 'scaleX(' + smoothProgress.toFixed(4) + ')';
+      setChapter(smoothProgress);
+    }
+    function requestFrame(){
+      if(!rafRunning){ rafRunning = true; window.requestAnimationFrame(scrollFrame); }
+    }
+    function scrollFrame(){
+      rafRunning = false;
+      var diff = targetProgress - smoothProgress;
+      if(Math.abs(diff) > 0.0005){
+        smoothProgress += diff * 0.12;
+        applyProgress();
+        requestFrame();
+      } else if(smoothProgress !== targetProgress){
+        smoothProgress = targetProgress;
+        applyProgress();
+      }
+    }
+    function updateTarget(){
+      var rect = scrollSection.getBoundingClientRect();
+      var total = scrollSection.offsetHeight - window.innerHeight;
+      var p = total > 0 ? (-rect.top) / total : 0;
+      targetProgress = Math.max(0, Math.min(1, p));
+      requestFrame();
+    }
+    if(reduced){
+      /* movimento reduzido: sem scrub; vídeo parado no início + botão Assistir */
+      scrollSection.classList.add('reduced-motion');
+      if(scrollPlayBtn){
+        scrollPlayBtn.hidden = false;
+        scrollPlayBtn.addEventListener('click', function(){
+          if(scrollVideo.paused){ scrollVideo.play(); scrollPlayBtn.textContent = 'Pausar'; }
+          else { scrollVideo.pause(); scrollPlayBtn.textContent = 'Assistir'; }
+        });
+      }
+    } else {
+      scrollVideo.addEventListener('loadedmetadata', function(){ videoReady = true; applyProgress(); });
+      if(scrollVideo.readyState >= 1){ videoReady = true; }
+      window.addEventListener('scroll', updateTarget, {passive:true});
+      window.addEventListener('resize', updateTarget);
+      updateTarget();
+    }
+  }
+
 
   /* ---------- cabeçalho ganha sombra ao rolar ---------- */
   var header = document.querySelector('header.site');
