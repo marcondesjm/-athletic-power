@@ -37,6 +37,17 @@
   .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
   .cond{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.01em}
 
+  /* ---------- faixa demonstração ---------- */
+  .demo-banner{background:var(--red);color:var(--white);text-align:center;border-bottom:4px solid var(--black);padding:20px 20px 18px;position:relative;z-index:60}
+  .demo-banner .demo-title{display:block;font-family:var(--font-cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:.95;font-size:clamp(2rem,6vw,3.4rem)}
+  .demo-banner .demo-sub{display:block;margin-top:8px;font-weight:600;font-size:clamp(1rem,2.4vw,1.25rem);line-height:1.35;color:var(--white)}
+  .demo-banner .demo-sub strong{font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+  @media (max-width:640px){
+    .demo-banner{padding:18px 16px 16px}
+    .demo-banner .demo-title{font-size:clamp(1.9rem,9vw,2.6rem)}
+    .demo-banner .demo-sub{font-size:1rem}
+  }
+
   /* ---------- top utility bar ---------- */
   .topbar{background:var(--red);color:var(--white);font-size:.86rem;font-weight:600}
   .topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding-top:7px;padding-bottom:7px}
@@ -685,6 +696,11 @@
 </style>
 </head>
 <body>
+
+<div class="demo-banner" role="note" aria-label="Aviso de site demonstração">
+  <span class="demo-title">Site Demonstração</span>
+  <span class="demo-sub">SITE DEMONSTRAÇÃO — criado para apresentação a futuro cliente</span>
+</div>
 
 <div class="read-progress" id="readProgress" aria-hidden="true"></div>
 
