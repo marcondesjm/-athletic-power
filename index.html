@@ -695,7 +695,7 @@
 
 
   /* ---------- vídeo do treino controlado pelo scroll ---------- */
-  .scroll-video{position:relative;height:300vh;background:#0B0B0D}
+  .scroll-video{position:relative;height:600vh;background:#0B0B0D}
   .scroll-video-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
   .scroll-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
   .scroll-video-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:10px;padding:32px clamp(20px,6vw,72px) 44px;background:linear-gradient(180deg,rgba(11,11,13,.15) 0%,rgba(11,11,13,0) 35%,rgba(11,11,13,.55) 70%,rgba(11,11,13,.88) 100%);color:#fff;pointer-events:none}
@@ -809,7 +809,7 @@
   <!-- VÍDEO DO TREINO (SCROLL) -->
   <section class="scroll-video" id="videoScroll" aria-label="Vídeo do treino controlado pelo scroll">
     <div class="scroll-video-sticky">
-      <video id="scrollVideo" src="video-30s-16x9.mp4" preload="metadata" muted playsinline disablepictureinpicture aria-label="Vídeo de 30 segundos: levantamento terra, agachamento e supino"></video>
+      <video id="scrollVideo" src="video-30s-16x9.mp4" preload="none" muted playsinline disablepictureinpicture aria-label="Vídeo de 30 segundos: levantamento terra, agachamento e supino"></video>
       <div class="scroll-video-overlay">
         <p class="k">O treino em 30 segundos</p>
         <h2 id="scrollVideoTitle">Levantamento terra</h2>
@@ -1485,15 +1485,18 @@
       {title:'Agachamento', caption:'Base forte, movimento completo'},
       {title:'Supino', caption:'Empurrar com controle'}
     ];
-    var targetProgress = 0, smoothProgress = 0, videoReady = false, rafRunning = false;
+    var targetProgress = 0, smoothProgress = 0, videoReady = false, rafRunning = false, inView = false;
     function setChapter(p){
       var idx = p < 0.33 ? 0 : (p < 0.66 ? 1 : 2);
       if(scrollTitle && scrollTitle.textContent !== chapters[idx].title) scrollTitle.textContent = chapters[idx].title;
       if(scrollCaption && scrollCaption.textContent !== chapters[idx].caption) scrollCaption.textContent = chapters[idx].caption;
     }
     function applyProgress(){
-      if(videoReady && isFinite(scrollVideo.duration) && scrollVideo.duration > 0){
-        scrollVideo.currentTime = smoothProgress * scrollVideo.duration;
+      if(videoReady && isFinite(scrollVideo.duration) && scrollVideo.duration > 0 && !scrollVideo.seeking){
+        var targetTime = smoothProgress * scrollVideo.duration;
+        if(Math.abs(targetTime - scrollVideo.currentTime) > 0.08){
+          scrollVideo.currentTime = targetTime;
+        }
       }
       if(scrollBar) scrollBar.style.transform = 'scaleX(' + smoothProgress.toFixed(4) + ')';
       setChapter(smoothProgress);
@@ -1505,9 +1508,9 @@
       rafRunning = false;
       var diff = targetProgress - smoothProgress;
       if(Math.abs(diff) > 0.0005){
-        smoothProgress += diff * 0.12;
+        smoothProgress += diff * 0.06;
         applyProgress();
-        requestFrame();
+        if(inView) requestFrame();
       } else if(smoothProgress !== targetProgress){
         smoothProgress = targetProgress;
         applyProgress();
@@ -1518,7 +1521,7 @@
       var total = scrollSection.offsetHeight - window.innerHeight;
       var p = total > 0 ? (-rect.top) / total : 0;
       targetProgress = Math.max(0, Math.min(1, p));
-      requestFrame();
+      if(inView) requestFrame();
     }
     if(reduced){
       /* movimento reduzido: sem scrub; vídeo parado no início + botão Assistir */
@@ -1531,6 +1534,22 @@
         });
       }
     } else {
+      /* carrega o vídeo sob demanda e só anima o scrub com a seção visível */
+      if('IntersectionObserver' in window){
+        var scrollObserver = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            inView = entry.isIntersecting;
+            if(inView){
+              if(scrollVideo.preload !== 'auto'){ scrollVideo.preload = 'auto'; scrollVideo.load(); }
+              updateTarget();
+            }
+          });
+        }, {rootMargin: '600px 0px 600px 0px'});
+        scrollObserver.observe(scrollSection);
+      } else {
+        inView = true;
+        scrollVideo.preload = 'auto';
+      }
       scrollVideo.addEventListener('loadedmetadata', function(){ videoReady = true; applyProgress(); });
       if(scrollVideo.readyState >= 1){ videoReady = true; }
       window.addEventListener('scroll', updateTarget, {passive:true});
